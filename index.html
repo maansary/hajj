@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد مناسك الحج الكامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #C41E3A;
+            --secondary: #8B5A3C;
+            --accent: #D4AF37;
+            --light-bg: #FFF9F5;
+            --dark-text: #1a1a1a;
+            --card-bg: #FFFFFF;
+            --border-color: #E8DCC8;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FFF9F5 0%, #F5F0E8 100%);
+            color: var(--dark-text);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, #8B2635 100%);
+            color: white;
+            padding: 60px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .header .verse {
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        /* Navigation Tabs */
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            color: var(--dark-text);
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            background: var(--light-bg);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        /* Content Grid */
+        .rituals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Ritual Card */
+        .ritual-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            border-top: 5px solid var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ritual-card:nth-child(1) { animation-delay: 0.1s; }
+        .ritual-card:nth-child(2) { animation-delay: 0.2s; }
+        .ritual-card:nth-child(3) { animation-delay: 0.3s; }
+        .ritual-card:nth-child(4) { animation-delay: 0.4s; }
+        .ritual-card:nth-child(5) { animation-delay: 0.5s; }
+        .ritual-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .ritual-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.15);
+        }
+
+        .ritual-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4em;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .ritual-content {
+            padding: 25px;
+        }
+
+        .ritual-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .ritual-title {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .ritual-description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .ritual-steps {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--accent);
+        }
+
+        .ritual-steps h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .ritual-steps ol {
+            margin-right: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .ritual-steps li {
+            margin-bottom: 5px;
+            line-height: 1.6;
+        }
+
+        .ritual-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .link-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px 15px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            background: #8B2635;
+            transform: scale(1.05);
+        }
+
+        .link-btn.secondary {
+            background: var(--accent);
+            color: var(--dark-text);
+        }
+
+        .link-btn.secondary:hover {
+            background: #C4993D;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .timeline-section h2 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2em;
+            margin-bottom: 40px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            width: 48%;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: 0;
+            padding-right: 5%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 52%;
+            padding-left: 5%;
+            text-align: left;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: 0;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -62px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -62px;
+        }
+
+        .timeline-content {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item, .timeline-item:nth-child(odd) {
+                width: 100%;
+                margin-left: 0;
+                padding-right: 0;
+                padding-left: 70px;
+                text-align: right;
+            }
+
+            .timeline-item::before, .timeline-item:nth-child(odd)::before, .timeline-item:nth-child(even)::before {
+                left: 10px;
+                right: auto;
+            }
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, var(--primary) 0%, #8B2635 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .info-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            border-top: 2px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .section {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .tabs-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🕋️ مناسك الحج الكامل</h1>
+            <p>دليل شامل لجميع خطوات الحج خطوة بخطوة</p>
+            <p class="verse">"الحج أشهر معلومات فمن فرض فيهن الحج فلا رفث ولا فسوق ولا جدال في الحج"</p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h3>مرحبًا بك في رحلة الحج المباركة</h3>
+            <p>هذا الداشبورد يقدم لك شرحًا مفصلًا لجميع مناسك الحج مع صور توضيحية وفيديوهات تعليمية</p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="showSection('overview')">نظرة عامة</button>
+            <button class="tab-btn" onclick="showSection('ihram')">الإحرام</button>
+            <button class="tab-btn" onclick="showSection('tawaf')">الطواف</button>
+            <button class="tab-btn" onclick="showSection('arafat')">يوم عرفة</button>
+            <button class="tab-btn" onclick="showSection('ramy')">رمي الجمرات</button>
+            <button class="tab-btn" onclick="showSection('timeline')">الجدول الزمني</button>
+        </div>
+
+        <!-- Section: Overview -->
+        <div id="overview" class="section">
+            <div class="rituals-grid">
+                <div class="ritual-card">
+                    <div class="ritual-image">🕌</div>
+                    <div class="ritual-content">
+                        <div class="ritual-number">1</div>
+                        <h3 class="ritual-title">التلبية والنية</h3>
+                        <p class="ritual-description">الخطوة الأولى في رحلة الحج هي استحضار النية والتلبية بقول: "لبيك اللهم لبيك"</p>
+                        <div class="ritual-steps">
+                            <h4>💡 المتطلبات:</h4>
+                            <ol>
+                                <li>استحضار النية الصادقة</li>
+                                <li>ارتداء ملابس الإحرام</li>
+                                <li>الدخول في النسك</li>
+                            </ol>
+                        </div>
+                        <div class="ritual-links">
+                            <a href="https://www.youtube.com/results?search_query=نية+الحج+والتلبية" target="_blank" class="link-btn">🎥 فيديو</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">⛺</div>
+                    <div class="ritual-content">
+                        <div class="ritual-number">2</div>
+                        <h3 class="ritual-title">الإحرام</h3>
+                        <p class="ritual-description">الدخول في نسك الحج من الميقات بنية واضحة وترك محظورات الإحرام</p>
+                        <div class="ritual-steps">
+                            <h4>💡 خطوات الإحرام:</h4>
+                            <ol>
+                                <li>الغسل والطهارة</li>
+                                <li>لبس ملابس الإحرام</li>
+                                <li>صلاة ركعتين</li>
+                                <li>النية والتلبية</li>
+                            </ol>
+                        </div>
+                        <div class="ritual-links">
+                            <a href="https://www.youtube.com/results?search_query=شروط+الإحرام+والميقات" target="_blank" class="link-btn">🎥 فيديو</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🚶</div>
+                    <div class="ritual-content">
+                        <div class="ritual-number">3</div>
+                        <h3 class="ritual-title">طواف الوصول</h3>
+                        <p class="ritual-description">الطواف حول الكعبة الشريفة سبعة أشواط عند الوصول إلى مكة المكرمة</p>
+                        <div class="ritual-steps">
+                            <h4>💡 آداب الطواف:</h4>
+                            <ol>
+                                <li>الطهارة من الحدث</li>
+                                <li>ستر العورة</li>
+                                <li>الابتداء من الحجر الأسود</li>
+                                <li>السعي بين الصفا والمروة</li>
+                            </ol>
+                        </div>
+                        <div class="ritual-links">
+                            <a href="https://www.youtube.com/results?search_query=طواف+الوصول+والسعي" target="_blank" class="link-btn">🎥 فيديو</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">⛰️</div>
+                    <div class="ritual-content">
+                        <div class="ritual-number">4</div>
+                        <h3 class="ritual-title">يوم عرفة</h3>
+                        <p class="ritual-description">الوقوف على جبل عرفة في يوم التاسع من ذي الحجة، وهو أساس الحج</p>
+                        <div class="ritual-steps">
+                            <h4>💡 آداب العرفة:</h4>
+                            <ol>
+                                <li>الذهاب إلى عرفة قبل الزوال</li>
+                                <li>الدعاء والتضرع</li>
+                                <li>الوقوف حتى الغروب</li>
+                                <li>المبيت بمزدلفة</li>
+                            </ol>
+                        </div>
+                        <div class="ritual-links">
+                            <a href="https://www.youtube.com/results?search_query=يوم+عرفة+والوقوف" target="_blank" class="link-btn">🎥 فيديو</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🔥</div>
+                    <div class="ritual-content">
+                        <div class="ritual-number">5</div>
+                        <h3 class="ritual-title">رمي الجمرات</h3>
+                        <p class="ritual-description">رمي الحصيات على الجمرات الثلاث في منى، وهذا من أهم مناسك الحج</p>
+                        <div class="ritual-steps">
+                            <h4>💡 شروط الرمي:</h4>
+                            <ol>
+                                <li>بعد طلوع الفجر</li>
+                                <li>سبع حصيات لكل جمرة</li>
+                                <li>التكبير بعد كل حصاة</li>
+                                <li>البدء بالجمرة الصغرى</li>
+                            </ol>
+                        </div>
+                        <div class="ritual-links">
+                            <a href="https://www.youtube.com/results?search_query=رمي+الجمرات+طريقة" target="_blank" class="link-btn">🎥 فيديو</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🐑</div>
+                    <div class="ritual-content">
+                        <div class="ritual-number">6</div>
+                        <h3 class="ritual-title">الهدي والتحلل</h3>
+                        <p class="ritual-description">ذبح الهدي والتحلل من الإحرام، ثم طواف الإفاضة والسعي</p>
+                        <div class="ritual-steps">
+                            <h4>💡 مراحل التحلل:</h4>
+                            <ol>
+                                <li>رمي الجمرات</li>
+                                <li>ذبح الهدي</li>
+                                <li>حلق الرأس أو التقصير</li>
+                                <li>طواف الإفاضة</li>
+                            </ol>
+                        </div>
+                        <div class="ritual-links">
+                            <a href="https://www.youtube.com/results?search_query=الهدي+والتحلل+من+الإحرام" target="_blank" class="link-btn">🎥 فيديو</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Ihram -->
+        <div id="ihram" class="section hidden">
+            <div class="rituals-grid">
+                <div class="ritual-card">
+                    <div class="ritual-image">👕</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">ملابس الإحرام</h3>
+                        <p class="ritual-description">ملابس خاصة بسيطة بيضاء اللون للرجال وفضفاضة للنساء</p>
+                        <div class="ritual-steps">
+                            <h4>💡 شروط الملابس:</h4>
+                            <ol>
+                                <li>بيضاء اللون (تفضيلي)</li>
+                                <li>بسيطة وسهلة الارتداء</li>
+                                <li>فضفاضة غير ضيقة</li>
+                                <li>تغطي العورة</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🧼</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">الطهارة والنظافة</h3>
+                        <p class="ritual-description">الاستحمام والطهارة قبل الإحرام من السنن المؤكدة</p>
+                        <div class="ritual-steps">
+                            <h4>💡 خطوات الطهارة:</h4>
+                            <ol>
+                                <li>الاستحمام بالماء</li>
+                                <li>تجفيف الجسد</li>
+                                <li>لبس ملابس الإحرام</li>
+                                <li>تطيب الجسد والرأس</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🙏</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">الصلاة والدعاء</h3>
+                        <p class="ritual-description">صلاة ركعتين قبل الإحرام والدعاء الصادق</p>
+                        <div class="ritual-steps">
+                            <h4>💡 السنة المؤكدة:</h4>
+                            <ol>
+                                <li>صلاة ركعتي الإحرام</li>
+                                <li>الدعاء الصادق</li>
+                                <li>استحضار النية</li>
+                                <li>التلبية المشروعة</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Tawaf -->
+        <div id="tawaf" class="section hidden">
+            <div class="rituals-grid">
+                <div class="ritual-card">
+                    <div class="ritual-image">⭕</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">كيفية الطواف</h3>
+                        <p class="ritual-description">الطواف حول الكعبة سبعة أشواط، والابتداء من الحجر الأسود</p>
+                        <div class="ritual-steps">
+                            <h4>💡 خطوات الطواف:</h4>
+                            <ol>
+                                <li>البدء من الحجر الأسود</li>
+                                <li>الطواف حول الكعبة</li>
+                                <li>عدد الأشواط: 7</li>
+                                <li>الاتجاه: عكس عقارب الساعة</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🏃</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">السعي بين الصفا والمروة</h3>
+                        <p class="ritual-description">السعي سبعة أشواط بين الصفا والمروة بسرعة معتدلة</p>
+                        <div class="ritual-steps">
+                            <h4>💡 أحكام السعي:</h4>
+                            <ol>
+                                <li>البدء من الصفا</li>
+                                <li>السعي بين الصفا والمروة</li>
+                                <li>عدد الأشواط: 7</li>
+                                <li>الدعاء والتضرع</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">📖</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">آداب الطواف والسعي</h3>
+                        <p class="ritual-description">احترام الكعبة والتقيد بآداب الطواف والدعاء</p>
+                        <div class="ritual-steps">
+                            <h4>💡 الآداب المهمة:</h4>
+                            <ol>
+                                <li>الطهارة من الحدث الأكبر</li>
+                                <li>ستر العورة</li>
+                                <li>الدعاء والتضرع</li>
+                                <li>عدم إيذاء الآخرين</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Arafat -->
+        <div id="arafat" class="section hidden">
+            <div class="rituals-grid">
+                <div class="ritual-card">
+                    <div class="ritual-image">🌅</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">الذهاب إلى عرفة</h3>
+                        <p class="ritual-description">الذهاب إلى جبل عرفة قبل الزوال في اليوم التاسع من ذي الحجة</p>
+                        <div class="ritual-steps">
+                            <h4>💡 التوقيت الصحيح:</h4>
+                            <ol>
+                                <li>في اليوم التاسع من ذي الحجة</li>
+                                <li>قبل الزوال (وقت الظهر)</li>
+                                <li>بنية واضحة</li>
+                                <li>التلبية المستمرة</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🙌</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">الدعاء والتضرع</h3>
+                        <p class="ritual-description">الوقوف على عرفة مع الدعاء المستمر والتضرع إلى الله</p>
+                        <div class="ritual-steps">
+                            <h4>💡 أحكام الدعاء:</h4>
+                            <ol>
+                                <li>الدعاء المستمر</li>
+                                <li>الذكر والتسبيح</li>
+                                <li>التضرع والخشوع</li>
+                                <li>استقبال القبلة</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🌙</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">المبيت بمزدلفة</h3>
+                        <p class="ritual-description">المبيت بمزدلفة ليلة العاشرة من ذي الحجة والجمع بين الصلاتين</p>
+                        <div class="ritual-steps">
+                            <h4>💡 أحكام المبيت:</h4>
+                            <ol>
+                                <li>المبيت بمزدلفة</li>
+                                <li>جمع المغرب والعشاء</li>
+                                <li>الوقوف حتى الفجر</li>
+                                <li>الذهاب إلى منى قبل الفجر</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Ramy -->
+        <div id="ramy" class="section hidden">
+            <div class="rituals-grid">
+                <div class="ritual-card">
+                    <div class="ritual-image">🪨</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">رمي الجمرة الصغرى</h3>
+                        <p class="ritual-description">رمي سبع حصيات على الجمرة الصغرى في صباح اليوم العاشر</p>
+                        <div class="ritual-steps">
+                            <h4>💡 خطوات الرمي:</h4>
+                            <ol>
+                                <li>الوقوف تجاه الجمرة</li>
+                                <li>رمي سبع حصيات</li>
+                                <li>التكبير بعد كل حصاة</li>
+                                <li>الدعاء</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🎯</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">رمي الجمرة الوسطى</h3>
+                        <p class="ritual-description">رمي سبع حصيات على الجمرة الوسطى بنفس الكيفية</p>
+                        <div class="ritual-steps">
+                            <h4>💡 نفس الخطوات:</h4>
+                            <ol>
+                                <li>الوقوف تجاه الجمرة</li>
+                                <li>رمي سبع حصيات</li>
+                                <li>التكبير بعد كل حصاة</li>
+                                <li>الدعاء والتضرع</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ritual-card">
+                    <div class="ritual-image">🔔</div>
+                    <div class="ritual-content">
+                        <h3 class="ritual-title">رمي الجمرة الكبرى</h3>
+                        <p class="ritual-description">رمي سبع حصيات على الجمرة الكبرى والتي تلحق بها دعوة خاصة</p>
+                        <div class="ritual-steps">
+                            <h4>💡 الخطوة الأخيرة:</h4>
+                            <ol>
+                                <li>الوقوف تجاه الجمرة</li>
+                                <li>رمي سبع حصيات</li>
+                                <li>التكبير والدعاء</li>
+                                <li>الانصراف والذهاب للطواف</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Section -->
+        <div id="timeline" class="section hidden">
+            <div class="timeline-section">
+                <h2>الجدول الزمني الكامل لمناسك الحج</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>1 - 8 ذي الحجة: أيام التروية</h3>
+                            <p>الذهاب إلى منى والمبيت بها والتلبية المستمرة وصلاة الفجر</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>9 ذي الحجة: يوم عرفة</h3>
+                            <p>الذهاب إلى عرفة قبل الزوال والوقوف بها والدعاء المستمر حتى الغروب ثم المبيت بمزدلفة</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>10 ذي الحجة: يوم النحر (العيد)</h3>
+                            <p>رمي الجمرات - ذبح الهدي - حلق الرأس - طواف الإفاضة والسعي</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>11-12 ذي الحجة: أيام التشريق</h3>
+                            <p>رمي الجمرات الثلاث في كل يوم والمبيت بمنى والتلبية</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>13 ذي الحجة: رابع أيام التشريق</h3>
+                            <p>من اختار الرمي في ثلاثة أيام فقط يرجع وطواف الوداع قبل المغادرة</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>طواف الوداع</h3>
+                            <p>آخر عمل يقوم به الحاج قبل مغادرة مكة المكرمة والدعاء</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>📱 هذا الداشبورد مصمم لمساعدتك في فهم مناسك الحج بشكل سهل وواضح</p>
+            <p>🕌 اللهم تقبل من الجميع وأجعل حجهم مبروراً وذنبهم مغفوراً</p>
+            <p style="font-size: 0.85em; margin-top: 20px;">© 2024 - داشبورد مناسك الحج الشامل</p>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add entrance animation on page load
+        window.addEventListener('load', () => {
+            const cards = document.querySelectorAll('.ritual-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
